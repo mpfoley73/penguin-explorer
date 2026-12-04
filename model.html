@@ -189,7 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="d1be1ebc" class="cell" data-execution_count="1">
+<div id="0a60657a" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -204,7 +204,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="get-data" class="level2">
 <h2 class="anchored" data-anchor-id="get-data">Get Data</h2>
 <p>Load the Palmer Penguins data and retain observations with complete values for the model outcome and predictors.</p>
-<div id="96786234" class="cell" data-execution_count="2">
+<div id="44d0c020" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> duckdb.<span class="ex">connect</span>(<span class="st">"my-db.duckdb"</span>)</span>
@@ -228,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="define-model-and-fit" class="level2">
 <h2 class="anchored" data-anchor-id="define-model-and-fit">Define Model and Fit</h2>
 <p>Fit a linear regression predicting body mass from bill length, species, and sex. Convert categorical predictors into indicator variables.</p>
-<div id="9cdb649e" class="cell" data-execution_count="3">
+<div id="3ffac792" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> pd.get_dummies(model_df[[<span class="st">"bill_length_mm"</span>, <span class="st">"species"</span>, <span class="st">"sex"</span>]], drop_first<span class="op">=</span><span class="va">True</span>)</span>
@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="evaluate-model" class="level2">
 <h2 class="anchored" data-anchor-id="evaluate-model">Evaluate Model</h2>
 <p>Perform basic checks that the model ran successfully.</p>
-<div id="bbc5dc42" class="cell" data-execution_count="4">
+<div id="f866dee0" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Training R^2 </span><span class="sc">{</span>model<span class="sc">.</span>score(X, y)<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -251,7 +251,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Training R^2 0.8555368759537614
-Intercept 2169.2697209393996
+Intercept 2169.269720939398
 Columns Index(['bill_length_mm', 'species_Chinstrap', 'species_Gentoo', 'sex_male'], dtype='str')
 Coefficients [  32.53688677 -298.76553447 1094.86739145  547.36692408]</code></pre>
 </div>
@@ -260,7 +260,7 @@ Coefficients [  32.53688677 -298.76553447 1094.86739145  547.36692408]</code></p
 <section id="create-a-vetiver-model" class="level2">
 <h2 class="anchored" data-anchor-id="create-a-vetiver-model">Create a Vetiver Model</h2>
 <p>Vetiver is Posit’s opinionated framework for packaging and publishing models, creating prediction APIs, and monitoring model performance. The <code>VetiverModel</code> class wraps a model and its metadata, including a description and prototype data.</p>
-<div id="060b7e8b" class="cell" data-execution_count="5">
+<div id="d99f94bf" class="cell" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> VetiverModel(model, model_name<span class="op">=</span><span class="st">"penguin_model"</span>, prototype_data<span class="op">=</span>X)</span>
@@ -276,7 +276,7 @@ Coefficients [  32.53688677 -298.76553447 1094.86739145  547.36692408]</code></p
 <section id="store-and-version-the-model" class="level2">
 <h2 class="anchored" data-anchor-id="store-and-version-the-model">Store and Version the Model</h2>
 <p>Store and version the model on a pins board. The board can use a local folder, Posit Connect, Amazon S3, and more. Writing the vetiver model to the board stores the binary model object and metadata like packages needed for prediction and the model’s input data prototype for checking new data.</p>
-<div id="0f06a9e3" class="cell" data-execution_count="6">
+<div id="50d3f93f" class="cell" data-execution_count="6">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>model_folder <span class="op">=</span> os.getenv(</span>
@@ -292,14 +292,14 @@ Coefficients [  32.53688677 -298.76553447 1094.86739145  547.36692408]</code></p
  with vetiver.model_card()
 Writing pin:
 Name: 'penguin_model'
-Version: 20261127T123902Z-42702</code></pre>
+Version: 20261204T095032Z-23ef7</code></pre>
 </div>
 </div>
 </section>
 <section id="check-load-saved-model-and-predict" class="level2">
 <h2 class="anchored" data-anchor-id="check-load-saved-model-and-predict">Check: Load Saved Model and Predict</h2>
 <p>Test that the model can be loaded from the board in a new session. The model object and metadata are restored.</p>
-<div id="0fde7070" class="cell" data-execution_count="7">
+<div id="ea398e96" class="cell" data-execution_count="7">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>loaded_v <span class="op">=</span> VetiverModel.from_pin(model_board, <span class="st">"penguin_model"</span>)</span>
